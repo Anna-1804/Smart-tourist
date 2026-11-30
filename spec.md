@@ -234,6 +234,6 @@ _**2.4 Перевірка бронювань**_
 
 - Ланцюжок: PR → зелений `ci-ok` → мердж у `main` → CI → workflow `cd.yml` викликає deploy hook Render з SHA коміту → Render збирає образ, контейнер виконує міграції (7.3) → workflow чекає, поки `GET /version` поверне цей SHA, і перевіряє `GET /health`.
 - Деплой лише після успішного CI.
-- Stage: <вставити URL>. Секрет `RENDER_DEPLOY_HOOK_URL` і змінна `STAGE_URL` лежать у налаштуваннях репозиторію.
+- Stage: [smart-tourist-mqvm.onrender.com](https://smart-tourist-mqvm.onrender.com). Секрет `RENDER_DEPLOY_HOOK_URL` і змінна `STAGE_URL` лежать у налаштуваннях репозиторію.
 - Обмеження: безкоштовний інстанс засинає після 15 хв простою, БД скидається при кожному деплої (тому `SEED=true`).
 - Відкат: вручну з панелі Render.

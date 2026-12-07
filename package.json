@@ -27,7 +27,11 @@
     "check:http": "node scripts/check-http.js",
     "test:e2e": "playwright test",
     "test:mutation": "stryker run",
-    "test:all": "npm test && npm run test:e2e"
+    "test:all": "npm test && npm run test:e2e",
+    "bench:seed": "node scripts/bench/seed-bulk.js",
+    "bench:db": "node scripts/bench/db-analyze.js",
+    "bench:load": "node scripts/bench/run.js",
+    "bench:profile": "node scripts/bench/run.js --profile"
   },
   "lint-staged": {
     "*.js": [

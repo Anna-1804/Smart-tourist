@@ -68,7 +68,7 @@ const readIndexes = async (db) => {
         table,
         name: index.name,
         unique: Boolean(index.unique),
-        columns: columns.map((c) => c.name),
+        columns: columns.map((c) => c.name || '(вираз)'),
       });
     }
   }

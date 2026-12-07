@@ -5,7 +5,7 @@
 // params(info): параметри запиту; info містить найпопулярніший і середній тури
 // та місто з найбільшою кількістю турів (їх знаходить db-analyze.js).
 // write: запит змінює дані, тому його не виконують, а лише пояснюють (EXPLAIN).
-const REVIEW_ORDER = 'ORDER BY datetime(created_at) DESC, id DESC';
+const REVIEW_ORDER = 'ORDER BY datetime(created_at) DESC, id DESC'; // список відгуків в адмінці (reviewRepository.js)
 const BOOKING_BASE =
   'SELECT bookings.*, tours.title AS tour_title FROM bookings JOIN tours ON bookings.tour_id = tours.id';
 const BOOKING_ORDER =
@@ -51,17 +51,28 @@ const QUERIES = [
   },
   {
     name: 'reviews_by_tour_popular',
-    scenario: 'GET /tours/:id (найпопулярніший тур)',
-    file: 'repositories/reviewRepository.js',
-    parts: ['SELECT * FROM reviews WHERE tour_id = ?', REVIEW_ORDER],
-    params: (info) => [info.heavyTourId],
+    scenario: 'GET /tours/:id (найпопулярніший тур, одна сторінка відгуків)',
+    file: 'libs/reviews/src/adapters/sqliteStore.js',
+    parts: [
+      'SELECT * FROM reviews WHERE tour_id = ? ORDER BY datetime(created_at) DESC, id DESC LIMIT ? OFFSET ?',
+    ],
+    params: (info) => [info.heavyTourId, 20, 0],
   },
   {
     name: 'reviews_by_tour_median',
-    scenario: 'GET /tours/:id (середній тур)',
-    file: 'repositories/reviewRepository.js',
-    parts: ['SELECT * FROM reviews WHERE tour_id = ?', REVIEW_ORDER],
-    params: (info) => [info.mediumTourId],
+    scenario: 'GET /tours/:id (середній тур, одна сторінка відгуків)',
+    file: 'libs/reviews/src/adapters/sqliteStore.js',
+    parts: [
+      'SELECT * FROM reviews WHERE tour_id = ? ORDER BY datetime(created_at) DESC, id DESC LIMIT ? OFFSET ?',
+    ],
+    params: (info) => [info.mediumTourId, 20, 0],
+  },
+  {
+    name: 'reviews_count_popular',
+    scenario: 'GET /tours/:id (кількість відгуків для пагінації)',
+    file: 'libs/reviews/src/adapters/sqliteStore.js',
+    parts: ['SELECT COUNT(*) AS total FROM reviews WHERE tour_id = ?'],
+    params: (info) => [info.heavyTourId],
   },
   {
     name: 'reviews_all',
@@ -123,7 +134,7 @@ const QUERIES = [
   {
     name: 'review_insert',
     scenario: 'POST /tours/:id/reviews',
-    file: 'repositories/reviewRepository.js',
+    file: 'libs/reviews/src/adapters/sqliteStore.js',
     write: true,
     parts: [
       'INSERT INTO reviews (tour_id, user_name, rating, comment, created_at) VALUES (?, ?, ?, ?, ?)',

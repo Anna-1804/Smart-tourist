@@ -1,28 +1,25 @@
-const tourRepo = require('../repositories/tourRepository');
-const reviewRepo = require('../repositories/reviewRepository');
+const reviewsModule = require('./reviewsModule');
+const { ReviewsError, ERROR_CODES } = require('../libs/reviews');
 const { ValidationError, NotFoundError } = require('../lib/errors');
-const logger = require('../lib/logger');
+
+// Помилки бібліотеки → помилки застосунку (з HTTP-статусами)
+const toAppError = (err) => {
+  if (!(err instanceof ReviewsError)) return err;
+  if (err.code === ERROR_CODES.TOUR_NOT_FOUND) {
+    return new NotFoundError(err.message);
+  }
+  return new ValidationError(err.message);
+};
 
 exports.addReview = async (tourId, body = {}) => {
-  const { user_name, rating, comment } = body;
-
-  if (!user_name || !rating || !comment) {
-    throw new ValidationError("Заповніть ім'я, оцінку та текст коментаря.");
+  try {
+    return await reviewsModule.addReview({
+      tourId,
+      userName: body.user_name,
+      rating: body.rating,
+      comment: body.comment,
+    });
+  } catch (err) {
+    throw toAppError(err);
   }
-  const numRating = Number(rating);
-  if (!Number.isInteger(numRating) || numRating < 1 || numRating > 5) {
-    throw new ValidationError('Оцінка відгуку має бути від 1 до 5.');
-  }
-
-  const tour = await tourRepo.findTour(Number(tourId));
-  if (!tour) throw new NotFoundError('Екскурсію не знайдено.');
-
-  const result = await reviewRepo.insert({
-    tourId: tour.id,
-    userName: user_name,
-    rating: numRating,
-    comment,
-  });
-  logger.info(`відгук ${result.lastID} до туру ${tour.id}`);
-  return { id: result.lastID };
 };

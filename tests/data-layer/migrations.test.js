@@ -68,6 +68,7 @@ test('крок indexes: усі індекси створюються, повто
   assert.deepEqual(await names(db, 'index'), [
     'ix_bookings_tour',
     'ix_reviews_tour',
+    'ix_reviews_tour_created',
     'ix_tours_city',
     'ux_bookings_idempotency',
   ]);

@@ -53,7 +53,7 @@
         </div>
 
         <!-- Відгуки -->
-        <h5>Відгуки</h5>
+        <h5 id="reviews">Відгуки</h5>
         <div class="mb-3">
           <% if (tour.reviews.length === 0) { %>
             <p class="text-muted small">Відгуків поки немає.</p>
@@ -67,6 +67,22 @@
               <p class="mb-0 small text-secondary"><%= r.comment %></p>
             </div>
           <% }) %>
+          <% const rp = tour.reviewsPage; %>
+          <% if (rp.total > 0) { %>
+            <p class="text-muted small mb-1">
+              Показано <%= tour.reviews.length %> з <%= rp.total %> відгуків (сторінка <%= rp.page %> з <%= rp.totalPages %>)
+            </p>
+          <% } %>
+          <% if (rp.totalPages > 1) { %>
+            <nav class="d-flex gap-2 small">
+              <% if (rp.page > 1) { %>
+                <a href="/tours/<%= tour.id %>?reviews_page=<%= rp.page - 1 %>#reviews">← Новіші</a>
+              <% } %>
+              <% if (rp.page < rp.totalPages) { %>
+                <a href="/tours/<%= tour.id %>?reviews_page=<%= rp.page + 1 %>#reviews">Старіші →</a>
+              <% } %>
+            </nav>
+          <% } %>
         </div>
 
         <!-- Додавання відгуку -->

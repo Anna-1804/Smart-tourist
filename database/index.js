@@ -56,6 +56,7 @@ const INDEXES = `
 CREATE INDEX IF NOT EXISTS ix_tours_city ON tours(city_id);
 CREATE INDEX IF NOT EXISTS ix_bookings_tour ON bookings(tour_id);
 CREATE INDEX IF NOT EXISTS ix_reviews_tour ON reviews(tour_id);
+CREATE INDEX IF NOT EXISTS ix_reviews_tour_created ON reviews(tour_id, datetime(created_at) DESC, id DESC);
 CREATE UNIQUE INDEX IF NOT EXISTS ux_bookings_idempotency
   ON bookings(idempotency_key);
 `;

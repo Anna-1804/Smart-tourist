@@ -6,7 +6,7 @@ const { prepareConnection, initSchema } = require('../../database');
 const base = require('../../repositories/base');
 const bookingRepo = require('../../repositories/bookingRepository');
 const tourRepo = require('../../repositories/tourRepository');
-const reviewRepo = require('../../repositories/reviewRepository');
+const reviewsModule = require('../../services/reviewsModule');
 const bookingService = require('../../services/bookingService');
 const tourService = require('../../services/tourService');
 const adminService = require('../../services/adminService');
@@ -157,7 +157,7 @@ test('запис поза транзакцією не потрапляє все�
   await new Promise((resolve) => setImmediate(resolve));
   // відгук від іншого запиту надходить, поки транзакція відкрита
   const review = inRequest(db, () =>
-    reviewRepo.insert({
+    reviewsModule.addReview({
       tourId: 2,
       userName: 'Інший',
       rating: 5,

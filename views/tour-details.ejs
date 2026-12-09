@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <title><%= tour.title %> - Smart Tourist</title>
+  <meta name="description" content="Екскурсія «<%= tour.title %>» у місті <%= tour.city_name %>: ціна, програма та відгуки відвідувачів.">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
-  <div class="container py-4">
+  <main class="container py-4">
     <a href="/" class="btn btn-outline-secondary btn-sm mb-3">&larr; Назад до каталогу</a>
 
     <% if (message) { %>
@@ -18,17 +19,17 @@
         <h2><%= tour.title %> (<%= tour.city_name %>)</h2>
         <img src="<%= tour.image_url %>" alt="<%= tour.title %>" class="img-fluid rounded mb-3" style="max-height: 300px; width: 100%; object-fit: cover;">
         
-        <h5>Опис</h5>
+        <h3 class="h5">Опис</h3>
         <p><%= tour.description %></p>
 
-        <h5>Програма екскурсії</h5>
+        <h3 class="h5">Програма екскурсії</h3>
         <p><%= tour.program %></p>
       </div>
 
       <div class="col-md-5">
         <!-- Бронювання -->
         <div class="card p-3 mb-4 border-primary shadow-sm">
-          <h4>Забронювати місця</h4>
+          <h3 class="h4">Забронювати місця</h3>
           <p class="fs-4 fw-bold text-success"><%= tour.price %> грн / особа</p>
           <p>Вільних місць: <span class="badge bg-info"><%= tour.available_slots %></span></p>
 
@@ -53,7 +54,7 @@
         </div>
 
         <!-- Відгуки -->
-        <h5 id="reviews">Відгуки</h5>
+        <h3 id="reviews" class="h5">Відгуки</h3>
         <div class="mb-3">
           <% if (tour.reviews.length === 0) { %>
             <p class="text-muted small">Відгуків поки немає.</p>
@@ -87,7 +88,7 @@
 
         <!-- Додавання відгуку -->
         <form action="/tours/<%= tour.id %>/reviews" method="POST" class="card p-3">
-          <h6>Залишити відгук</h6>
+          <h4 class="h6">Залишити відгук</h4>
           <input type="text" name="user_name" aria-label="Ім'я" placeholder="Ім'я" class="form-control form-control-sm mb-2" required>
           <select name="rating" aria-label="Оцінка" class="form-select form-select-sm mb-2" required>
             <option value="5">5/5 - Відмінно</option>
@@ -101,6 +102,6 @@
         </form>
       </div>
     </div>
-  </div>
+  </main>
 </body>
 </html>

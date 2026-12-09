@@ -8,7 +8,7 @@
 </head>
 <body class="bg-light">
   <main class="container py-4">
-    <a href="/" class="btn btn-outline-secondary btn-sm mb-3">&larr; Назад до каталогу</a>
+    <a href="/" class="btn btn-outline-dark btn-sm mb-3">&larr; Назад до каталогу</a>
 
     <% if (message) { %>
       <div class="alert <%= isError ? 'alert-danger' : 'alert-success' %>"><%= message %></div>
@@ -63,7 +63,7 @@
             <div class="border rounded p-2 mb-2 bg-white">
               <div class="d-flex justify-content-between">
                 <strong><%= r.user_name %></strong>
-                <span class="text-warning">★ <%= r.rating %>/5</span>
+                <span class="text-warning-emphasis">★ <%= r.rating %>/5</span>
               </div>
               <p class="mb-0 small text-secondary"><%= r.comment %></p>
             </div>

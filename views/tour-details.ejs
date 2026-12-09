@@ -35,16 +35,16 @@
           <form action="/tours/<%= tour.id %>/book" method="POST">
             <input type="hidden" name="idempotency_key" value="<%= idempotencyKey %>">
             <div class="mb-2">
-              <label class="form-label small">Ваше ім'я</label>
-              <input type="text" name="user_name" class="form-control" required>
+              <label for="book_user_name" class="form-label small">Ваше ім'я</label>
+              <input type="text" id="book_user_name" name="user_name" class="form-control" required>
             </div>
             <div class="mb-2">
-              <label class="form-label small">Email</label>
-              <input type="email" name="user_email" class="form-control" required>
+              <label for="book_user_email" class="form-label small">Email</label>
+              <input type="email" id="book_user_email" name="user_email" class="form-control" required>
             </div>
             <div class="mb-3">
-              <label class="form-label small">Кількість місць</label>
-              <input type="number" name="slots_booked" value="1" min="1" class="form-control" required>
+              <label for="book_slots" class="form-label small">Кількість місць</label>
+              <input type="number" id="book_slots" name="slots_booked" value="1" min="1" class="form-control" required>
             </div>
             <button type="submit" class="btn btn-success w-100" <%= tour.available_slots === 0 ? 'disabled' : '' %>>
               <%= tour.available_slots === 0 ? 'Місць немає' : 'Підтвердити бронювання' %>
@@ -88,15 +88,15 @@
         <!-- Додавання відгуку -->
         <form action="/tours/<%= tour.id %>/reviews" method="POST" class="card p-3">
           <h6>Залишити відгук</h6>
-          <input type="text" name="user_name" placeholder="Ім'я" class="form-control form-control-sm mb-2" required>
-          <select name="rating" class="form-select form-select-sm mb-2" required>
+          <input type="text" name="user_name" aria-label="Ім'я" placeholder="Ім'я" class="form-control form-control-sm mb-2" required>
+          <select name="rating" aria-label="Оцінка" class="form-select form-select-sm mb-2" required>
             <option value="5">5/5 - Відмінно</option>
             <option value="4">4/5 - Добре</option>
             <option value="3">3/5 - Задовільно</option>
             <option value="2">2/5 - Погано</option>
             <option value="1">1/5 - Дуже погано</option>
           </select>
-          <textarea name="comment" placeholder="Ваш коментар" class="form-control form-control-sm mb-2" rows="2" required></textarea>
+          <textarea name="comment" aria-label="Ваш коментар" placeholder="Ваш коментар" class="form-control form-control-sm mb-2" rows="2" required></textarea>
           <button type="submit" class="btn btn-sm btn-outline-primary">Надіслати</button>
         </form>
       </div>

@@ -16,10 +16,10 @@
     <div class="card p-3 mb-4 shadow-sm">
       <form method="GET" action="/" class="row g-3 align-items-center">
         <div class="col-auto">
-          <label class="col-form-label fw-bold">Оберіть місто:</label>
+          <label for="city_id" class="col-form-label fw-bold">Оберіть місто:</label>
         </div>
         <div class="col-auto">
-          <select name="city_id" class="form-select">
+          <select id="city_id" name="city_id" class="form-select">
             <option value="">Усі міста</option>
             <% cities.forEach(c => { %>
               <option value="<%= c.id %>" <%= selectedCity == c.id ? 'selected' : '' %>><%= c.name %></option>

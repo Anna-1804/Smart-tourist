@@ -40,7 +40,7 @@
       <% tours.forEach(t => { %>
         <div class="col">
           <div class="card h-100 shadow-sm">
-            <img src="<%= t.image_url %>" class="card-img-top" style="height: 180px; object-fit: cover;">
+            <img src="<%= t.image_url %>" alt="<%= t.title %>" class="card-img-top" style="height: 180px; object-fit: cover;">
             <div class="card-body">
               <h5 class="card-title"><%= t.title %></h5>
               <p class="card-text text-muted small"><%= t.description %></p>

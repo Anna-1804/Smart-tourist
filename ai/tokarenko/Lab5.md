@@ -132,15 +132,15 @@ PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> 
 
 > smart-tourist@1.0.0 test
 > node --test "tests/**/*.test.js"
-ℹ tests 314
-ℹ suites 44
-ℹ pass 314
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 3583.1022
-PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> тут все окей же так
+> ℹ tests 314
+> ℹ suites 44
+> ℹ pass 314
+> ℹ fail 0
+> ℹ cancelled 0
+> ℹ skipped 0
+> ℹ todo 0
+> ℹ duration_ms 3583.1022
+> PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> тут все окей же так
 
 `Що зробив AI`:Так, усе добре.
 
@@ -150,10 +150,10 @@ npm test: 314 тестів, 314 пройшли, 0 впало. Раніше бу�
 
 format:check показав 35 попереджень, але це не наша проблема.
 
-У списку немає жодного нового файлу (scripts/bench/*, scripts/check-boundaries.js, нові тести).
+У списку немає жодного нового файлу (scripts/bench/_, scripts/check-boundaries.js, нові тести).
 Це старі файли проєкту: lib/, services/, repositories/ та інші. Скоріше за все, причина в Windows-кінцях рядків (CRLF), і CI на Linux ці файли пропускає.
 Не запускайте prettier --write ., бо воно перепише 35 чужих файлів і засмітить коміт.
-Якщо хочете, щоб наші файли були гарантовано чисті, виконайте: npx prettier --check scripts/bench scripts/check-boundaries.js tests/unit/bench*.js tests/unit/checkBoundaries.test.js Makefile. Очікується All matched files use Prettier code style!.
+Якщо хочете, щоб наші файли були гарантовано чисті, виконайте: npx prettier --check scripts/bench scripts/check-boundaries.js tests/unit/bench_.js tests/unit/checkBoundaries.test.js Makefile. Очікується All matched files use Prettier code style!.
 
 Коміт (одна команда):
 
@@ -376,14 +376,14 @@ npm run bench:load -- --label baseline --duration 30 --mix home=30,city=20,tour=
 - Усі запити разом, мс (медіана між повторами [мін–макс]): p50 400 [366–631], p95 2181 [1104–2650], p99 3675 [1564–3852]
 - Завантаженість самого генератора: 8%
 
-| Сценарій | Запитів | Помилок | Відповідь, КБ | p50, мс | p95, мс | p99, мс | cv p95, % |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| GET / (усі тури) | 622 | 0 | 2383.9 | 222 [201–326] | 919 [779–2101] | 1897 [1104–3425] | 50 |
-| GET /?city_id=N | 398 | 0 | 187.1 | 221 [199–278] | 1009 [672–1584] | 2259 [901–2569] | 40 |
-| GET /tours/:id | 768 | 0 | 3276.0 | 518 [488–1132] | 2132 [1072–3126] | 3441 [1373–4252] | 44 |
-| POST /tours/:id/book | 92 | 0 | 2533.6 | 1011 [990–1429] | 2367 [1651–5765] | 2367 [1694–5765] | 52 |
-| POST /tours/:id/reviews | 105 | 0 | 3179.4 | 881 [749–1576] | 3556 [1586–6692] | 3556 [1784–6692] | 51 |
-| GET /admin?tour_id=N | 99 | 0 | 8625.7 | 408 [266–719] | 1651 [1111–3220] | 1926 [1111–3559] | 42 |
+| Сценарій                | Запитів | Помилок | Відповідь, КБ |         p50, мс |          p95, мс |          p99, мс | cv p95, % |
+| ----------------------- | ------: | ------: | ------------: | --------------: | ---------------: | ---------------: | --------: |
+| GET / (усі тури)        |     622 |       0 |        2383.9 |   222 [201–326] |   919 [779–2101] | 1897 [1104–3425] |        50 |
+| GET /?city_id=N         |     398 |       0 |         187.1 |   221 [199–278] |  1009 [672–1584] |  2259 [901–2569] |        40 |
+| GET /tours/:id          |     768 |       0 |        3276.0 |  518 [488–1132] | 2132 [1072–3126] | 3441 [1373–4252] |        44 |
+| POST /tours/:id/book    |      92 |       0 |        2533.6 | 1011 [990–1429] | 2367 [1651–5765] | 2367 [1694–5765] |        52 |
+| POST /tours/:id/reviews |     105 |       0 |        3179.4 |  881 [749–1576] | 3556 [1586–6692] | 3556 [1784–6692] |        51 |
+| GET /admin?tour_id=N    |      99 |       0 |        8625.7 |   408 [266–719] | 1651 [1111–3220] | 1926 [1111–3559] |        42 |
 
 Сервер (процес застосунку, середнє по повторах):
 
@@ -402,7 +402,6 @@ npm run bench:load -- --label baseline --duration 30 --mix home=30,city=20,tour=
 - Значення у квадратних дужках — мінімум і максимум між повторами. Якщо вони далеко одне від одного, одному виміру вірити не можна.
 - Високий ELU разом із високими затримками: сервер зайнятий JavaScript (шаблони, обробка). Низький ELU при великих затримках: сервер чекає (БД, черга запитів).
 - Затримка циклу подій показує, наскільки довго один запит блокує всі інші.
-
 ```
 
 ось що далі
@@ -464,14 +463,14 @@ PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> 
 - Усі запити разом, мс (медіана між повторами [мін–макс]): p50 459 [408–737], p95 1778 [1502–2124], p99 2264 [1904–2377]
 - Завантаженість самого генератора: 8%
 
-| Сценарій | Запитів | Помилок | Відповідь, КБ | p50, мс | p95, мс | p99, мс | cv p95, % |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| GET / (усі тури) | 209 | 0 | 2383.9 | 227 [226–319] | 1349 [829–1500] | 1868 [1540–2147] | 29 |
-| GET /?city_id=N | 161 | 0 | 186.5 | 213 [195–343] | 988 [872–1075] | 1501 [1249–1581] | 10 |
-| GET /tours/:id | 271 | 0 | 3354.8 | 678 [603–831] | 1899 [1476–2131] | 2052 [1656–2331] | 18 |
-| POST /tours/:id/book | 37 | 0 | 2691.7 | 1537 [1377–1575] | 2513 [2477–2539] | 2513 [2477–2539] | 1 |
-| POST /tours/:id/reviews | 33 | 0 | 2822.7 | 1199 [834–1396] | 2014 [1824–2425] | 2014 [1824–2425] | 15 |
-| GET /admin?tour_id=N | 42 | 0 | 8625.7 | 405 [401–1047] | 1616 [1608–2124] | 1616 [1608–2124] | 17 |
+| Сценарій                | Запитів | Помилок | Відповідь, КБ |          p50, мс |          p95, мс |          p99, мс | cv p95, % |
+| ----------------------- | ------: | ------: | ------------: | ---------------: | ---------------: | ---------------: | --------: |
+| GET / (усі тури)        |     209 |       0 |        2383.9 |    227 [226–319] |  1349 [829–1500] | 1868 [1540–2147] |        29 |
+| GET /?city_id=N         |     161 |       0 |         186.5 |    213 [195–343] |   988 [872–1075] | 1501 [1249–1581] |        10 |
+| GET /tours/:id          |     271 |       0 |        3354.8 |    678 [603–831] | 1899 [1476–2131] | 2052 [1656–2331] |        18 |
+| POST /tours/:id/book    |      37 |       0 |        2691.7 | 1537 [1377–1575] | 2513 [2477–2539] | 2513 [2477–2539] |         1 |
+| POST /tours/:id/reviews |      33 |       0 |        2822.7 |  1199 [834–1396] | 2014 [1824–2425] | 2014 [1824–2425] |        15 |
+| GET /admin?tour_id=N    |      42 |       0 |        8625.7 |   405 [401–1047] | 1616 [1608–2124] | 1616 [1608–2124] |        17 |
 
 Сервер (процес застосунку, середнє по повторах):
 
@@ -494,63 +493,63 @@ PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> 
 
 ## За модулями (частка від усього часу)
 
-| Модуль | мс | % |
-| --- | ---: | ---: |
-| очікування (idle) | 29841 | 37.4 |
+| Модуль                       |    мс |    % |
+| ---------------------------- | ----: | ---: |
+| очікування (idle)            | 29841 | 37.4 |
 | native-код поза JS (program) | 21420 | 26.9 |
-| native-код без файлу | 15201 | 19.1 |
-| Node.js (вбудовані модулі) | 9565 | 12.0 |
-| пакет ejs | 1670 | 2.1 |
-| збирач сміття (GC) | 1583 | 2.0 |
-| пакет express | 115 | 0.1 |
-| lib/logger.js | 65 | 0.1 |
-| пакет sqlite3 | 64 | 0.1 |
-| пакет router | 38 | 0.0 |
-| repositories/base.js | 37 | 0.0 |
-| пакет body-parser | 20 | 0.0 |
-| пакет etag | 14 | 0.0 |
-| пакет mime-types | 12 | 0.0 |
-| middleware/requestContext.js | 12 | 0.0 |
+| native-код без файлу         | 15201 | 19.1 |
+| Node.js (вбудовані модулі)   |  9565 | 12.0 |
+| пакет ejs                    |  1670 |  2.1 |
+| збирач сміття (GC)           |  1583 |  2.0 |
+| пакет express                |   115 |  0.1 |
+| lib/logger.js                |    65 |  0.1 |
+| пакет sqlite3                |    64 |  0.1 |
+| пакет router                 |    38 |  0.0 |
+| repositories/base.js         |    37 |  0.0 |
+| пакет body-parser            |    20 |  0.0 |
+| пакет etag                   |    14 |  0.0 |
+| пакет mime-types             |    12 |  0.0 |
+| middleware/requestContext.js |    12 |  0.0 |
 
 ## Власний час функцій (частка від зайнятого часу)
 
-| Функція | мс | % |
-| --- | ---: | ---: |
+| Функція                                    |    мс |    % |
+| ------------------------------------------ | ----: | ---: |
 | (program) [native-код поза JS (program):0] | 21420 | 42.9 |
-| utf8Write [Node.js (вбудовані модулі):978] | 6216 | 12.5 |
-| (анонімна) [native-код без файлу:0] | 4914 | 9.8 |
-| (анонімна) [native-код без файлу:64] | 4880 | 9.8 |
-| update [Node.js (вбудовані модулі):134] | 2559 | 5.1 |
-| utils.escapeXML [пакет ejs:86] | 1644 | 3.3 |
-| (garbage collector) [збирач сміття (GC):0] | 1583 | 3.2 |
-| (анонімна) [native-код без файлу:31] | 1467 | 2.9 |
-| RegExp: [&<>'"] [native-код без файлу:0] | 765 | 1.5 |
-| (анонімна) [native-код без файлу:82] | 674 | 1.4 |
-| (анонімна) [native-код без файлу:105] | 666 | 1.3 |
-| writev [native-код без файлу:0] | 636 | 1.3 |
-| (анонімна) [native-код без файлу:1] | 459 | 0.9 |
-| (анонімна) [native-код без файлу:34] | 384 | 0.8 |
-| consoleCall [native-код без файлу:0] | 108 | 0.2 |
+| utf8Write [Node.js (вбудовані модулі):978] |  6216 | 12.5 |
+| (анонімна) [native-код без файлу:0]        |  4914 |  9.8 |
+| (анонімна) [native-код без файлу:64]       |  4880 |  9.8 |
+| update [Node.js (вбудовані модулі):134]    |  2559 |  5.1 |
+| utils.escapeXML [пакет ejs:86]             |  1644 |  3.3 |
+| (garbage collector) [збирач сміття (GC):0] |  1583 |  3.2 |
+| (анонімна) [native-код без файлу:31]       |  1467 |  2.9 |
+| RegExp: [&<>'"] [native-код без файлу:0]   |   765 |  1.5 |
+| (анонімна) [native-код без файлу:82]       |   674 |  1.4 |
+| (анонімна) [native-код без файлу:105]      |   666 |  1.3 |
+| writev [native-код без файлу:0]            |   636 |  1.3 |
+| (анонімна) [native-код без файлу:1]        |   459 |  0.9 |
+| (анонімна) [native-код без файлу:34]       |   384 |  0.8 |
+| consoleCall [native-код без файлу:0]       |   108 |  0.2 |
 
 ## Сумарний час разом із викликаними (частка від зайнятого часу)
 
-| Функція | мс | % |
-| --- | ---: | ---: |
+| Функція                                                   |    мс |    % |
+| --------------------------------------------------------- | ----: | ---: |
 | processTicksAndRejections [Node.js (вбудовані модулі):71] | 15067 | 30.2 |
-| send [пакет express:126] | 14673 | 29.4 |
-| done [пакет express:914] | 14673 | 29.4 |
-| renderTick [пакет express:153] | 14673 | 29.4 |
-| from [Node.js (вбудовані модулі):321] | 11188 | 22.4 |
-| fromStringFast [Node.js (вбудовані модулі):475] | 11186 | 22.4 |
-| fromString [Node.js (вбудовані модулі):508] | 11186 | 22.4 |
-| createFromString [Node.js (вбудовані модулі):502] | 11165 | 22.4 |
-| render [пакет express:897] | 11143 | 22.3 |
-| render [пакет express:522] | 11133 | 22.3 |
-| tryRender [пакет express:625] | 11110 | 22.3 |
-| ejs.renderFile [пакет ejs:385] | 11103 | 22.3 |
-| tryHandleCache [пакет ejs:227] | 11098 | 22.2 |
-| anonymous [пакет ejs:602] | 11070 | 22.2 |
-| (анонімна) [native-код без файлу:1] | 11060 | 22.2 |
+| send [пакет express:126]                                  | 14673 | 29.4 |
+| done [пакет express:914]                                  | 14673 | 29.4 |
+| renderTick [пакет express:153]                            | 14673 | 29.4 |
+| from [Node.js (вбудовані модулі):321]                     | 11188 | 22.4 |
+| fromStringFast [Node.js (вбудовані модулі):475]           | 11186 | 22.4 |
+| fromString [Node.js (вбудовані модулі):508]               | 11186 | 22.4 |
+| createFromString [Node.js (вбудовані модулі):502]         | 11165 | 22.4 |
+| render [пакет express:897]                                | 11143 | 22.3 |
+| render [пакет express:522]                                | 11133 | 22.3 |
+| tryRender [пакет express:625]                             | 11110 | 22.3 |
+| ejs.renderFile [пакет ejs:385]                            | 11103 | 22.3 |
+| tryHandleCache [пакет ejs:227]                            | 11098 | 22.2 |
+| anonymous [пакет ejs:602]                                 | 11070 | 22.2 |
+| (анонімна) [native-код без файлу:1]                       | 11060 | 22.2 |
 
 Профіль можна відкрити у Chrome DevTools (вкладка Performance → Load profile): `reports\bench\2026-12-07T08-36-26-078Z-profile\cpuprofile\CPU.20261207.103626.3900.0.001.cpuprofile`
 
@@ -595,13 +594,14 @@ npm run bench:load -- --label tour-median --tour-ids 1001 --mix tour=100 --durat
 
 Порівняння: однакове навантаження, 8 клієнтів, лише сторінка туру
 
-	Звичайний тур (id 1001, 40 відгуків)	Популярний тур (id 1, 36 710 відгуків)
-Розмір відповіді	20,5 КБ	15 352 КБ (≈15 МБ)
-p50	9,07 мс	3598 мс
-p95	12,4 мс	5263 мс
-Запитів/с	845	1,98
-Затримка циклу подій (p99)	11 мс	633 мс
-RSS максимум	86 МБ	320 МБ
+    Звичайний тур (id 1001, 40 відгуків)	Популярний тур (id 1, 36 710 відгуків)
+
+Розмір відповіді 20,5 КБ 15 352 КБ (≈15 МБ)
+p50 9,07 мс 3598 мс
+p95 12,4 мс 5263 мс
+Запитів/с 845 1,98
+Затримка циклу подій (p99) 11 мс 633 мс
+RSS максимум 86 МБ 320 МБ
 
 Що цифри показують
 
@@ -667,14 +667,14 @@ PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> 
 - Усі запити разом, мс (медіана між повторами [мін–макс]): p50 45.6 [37.0–47.2], p95 491 [487–503], p99 528 [518–846]
 - Завантаженість самого генератора: 8%
 
-| Сценарій | Запитів | Помилок | Відповідь, КБ | p50, мс | p95, мс | p99, мс | cv p95, % |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| GET / (усі тури) | 103 | 0 | 2383.9 | 47.2 [46.6–48.4] | 67.6 [61.8–68.3] | 71.3 [69.8–103] | 5 |
-| GET /?city_id=N | 65 | 0 | 194.3 | 5.95 [5.35–8.06] | 15.9 [14.1–20.1] | 18.0 [15.9–20.1] | 18 |
-| GET /tours/:id | 112 | 0 | 4064.5 | 49.3 [22.4–74.1] | 508 [497–523] | 521 [518–528] | 3 |
-| POST /tours/:id/book | 19 | 0 | 2609.4 | 33.7 [17.3–40.4] | 295 [258–517] | 295 [258–517] | 39 |
-| POST /tours/:id/reviews | 12 | 0 | 3595.7 | 51.7 [15.5–475] | 489 [32.2–514] | 489 [32.2–514] | 79 |
-| GET /admin?tour_id=N | 20 | 0 | 9432.1 | 109 [83.9–144] | 860 [846–863] | 860 [846–863] | 1 |
+| Сценарій                | Запитів | Помилок | Відповідь, КБ |          p50, мс |          p95, мс |          p99, мс | cv p95, % |
+| ----------------------- | ------: | ------: | ------------: | ---------------: | ---------------: | ---------------: | --------: |
+| GET / (усі тури)        |     103 |       0 |        2383.9 | 47.2 [46.6–48.4] | 67.6 [61.8–68.3] |  71.3 [69.8–103] |         5 |
+| GET /?city_id=N         |      65 |       0 |         194.3 | 5.95 [5.35–8.06] | 15.9 [14.1–20.1] | 18.0 [15.9–20.1] |        18 |
+| GET /tours/:id          |     112 |       0 |        4064.5 | 49.3 [22.4–74.1] |    508 [497–523] |    521 [518–528] |         3 |
+| POST /tours/:id/book    |      19 |       0 |        2609.4 | 33.7 [17.3–40.4] |    295 [258–517] |    295 [258–517] |        39 |
+| POST /tours/:id/reviews |      12 |       0 |        3595.7 |  51.7 [15.5–475] |   489 [32.2–514] |   489 [32.2–514] |        79 |
+| GET /admin?tour_id=N    |      20 |       0 |        9432.1 |   109 [83.9–144] |    860 [846–863] |    860 [846–863] |         1 |
 
 Сервер (процес застосунку, середнє по повторах):
 
@@ -691,14 +691,14 @@ PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> 
 - Усі запити разом, мс (медіана між повторами [мін–макс]): p50 173 [114–255], p95 848 [833–941], p99 1124 [1122–1264]
 - Завантаженість самого генератора: 7%
 
-| Сценарій | Запитів | Помилок | Відповідь, КБ | p50, мс | p95, мс | p99, мс | cv p95, % |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| GET / (усі тури) | 117 | 0 | 2383.9 | 105 [104–117] | 551 [541–854] | 893 [570–957] | 27 |
-| GET /?city_id=N | 97 | 0 | 183.8 | 65.3 [60.8–90.0] | 502 [211–504] | 636 [278–848] | 42 |
-| GET /tours/:id | 156 | 0 | 3114.4 | 340 [133–463] | 711 [704–806] | 992 [948–1264] | 8 |
-| POST /tours/:id/book | 17 | 0 | 3725.7 | 778 [375–1122] | 1324 [1124–1742] | 1324 [1124–1742] | 23 |
-| POST /tours/:id/reviews | 21 | 0 | 3318.7 | 715 [232–750] | 975 [941–1184] | 975 [941–1184] | 13 |
-| GET /admin?tour_id=N | 17 | 0 | 11466.0 | 149 [140–438] | 988 [902–1213] | 988 [902–1213] | 16 |
+| Сценарій                | Запитів | Помилок | Відповідь, КБ |          p50, мс |          p95, мс |          p99, мс | cv p95, % |
+| ----------------------- | ------: | ------: | ------------: | ---------------: | ---------------: | ---------------: | --------: |
+| GET / (усі тури)        |     117 |       0 |        2383.9 |    105 [104–117] |    551 [541–854] |    893 [570–957] |        27 |
+| GET /?city_id=N         |      97 |       0 |         183.8 | 65.3 [60.8–90.0] |    502 [211–504] |    636 [278–848] |        42 |
+| GET /tours/:id          |     156 |       0 |        3114.4 |    340 [133–463] |    711 [704–806] |   992 [948–1264] |         8 |
+| POST /tours/:id/book    |      17 |       0 |        3725.7 |   778 [375–1122] | 1324 [1124–1742] | 1324 [1124–1742] |        23 |
+| POST /tours/:id/reviews |      21 |       0 |        3318.7 |    715 [232–750] |   975 [941–1184] |   975 [941–1184] |        13 |
+| GET /admin?tour_id=N    |      17 |       0 |       11466.0 |    149 [140–438] |   988 [902–1213] |   988 [902–1213] |        16 |
 
 Сервер (процес застосунку, середнє по повторах):
 
@@ -715,14 +715,14 @@ PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> 
 - Усі запити разом, мс (медіана між повторами [мін–макс]): p50 989 [686–1504], p95 3926 [2145–4118], p99 4639 [2663–5324]
 - Завантаженість самого генератора: 6%
 
-| Сценарій | Запитів | Помилок | Відповідь, КБ | p50, мс | p95, мс | p99, мс | cv p95, % |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| GET / (усі тури) | 139 | 0 | 2383.9 | 757 [473–874] | 1839 [1253–2025] | 1982 [1508–2039] | 24 |
-| GET /?city_id=N | 80 | 0 | 208.9 | 566 [486–877] | 1644 [1291–1953] | 1953 [1327–2130] | 20 |
-| GET /tours/:id | 142 | 0 | 2384.3 | 1953 [931–2023] | 2637 [1823–4120] | 3173 [1977–4445] | 41 |
-| POST /tours/:id/book | 19 | 0 | 1009.2 | 2334 [1998–3926] | 5158 [2888–5617] | 5158 [2888–5617] | 32 |
-| POST /tours/:id/reviews | 25 | 0 | 2489.6 | 2281 [2111–3456] | 4561 [2663–5324] | 4561 [2663–5324] | 33 |
-| GET /admin?tour_id=N | 14 | 0 | 8488.7 | 616 [453–692] | 1300 [1124–1653] | 1300 [1124–1653] | 20 |
+| Сценарій                | Запитів | Помилок | Відповідь, КБ |          p50, мс |          p95, мс |          p99, мс | cv p95, % |
+| ----------------------- | ------: | ------: | ------------: | ---------------: | ---------------: | ---------------: | --------: |
+| GET / (усі тури)        |     139 |       0 |        2383.9 |    757 [473–874] | 1839 [1253–2025] | 1982 [1508–2039] |        24 |
+| GET /?city_id=N         |      80 |       0 |         208.9 |    566 [486–877] | 1644 [1291–1953] | 1953 [1327–2130] |        20 |
+| GET /tours/:id          |     142 |       0 |        2384.3 |  1953 [931–2023] | 2637 [1823–4120] | 3173 [1977–4445] |        41 |
+| POST /tours/:id/book    |      19 |       0 |        1009.2 | 2334 [1998–3926] | 5158 [2888–5617] | 5158 [2888–5617] |        32 |
+| POST /tours/:id/reviews |      25 |       0 |        2489.6 | 2281 [2111–3456] | 4561 [2663–5324] | 4561 [2663–5324] |        33 |
+| GET /admin?tour_id=N    |      14 |       0 |        8488.7 |    616 [453–692] | 1300 [1124–1653] | 1300 [1124–1653] |        20 |
 
 Сервер (процес застосунку, середнє по повторах):
 
@@ -743,14 +743,14 @@ PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> 
 - Усі запити разом, мс (медіана між повторами [мін–макс]): p50 3710 [2902–7316], p95 11238 [7247–17721], p99 14055 [13139–21107]
 - Завантаженість самого генератора: 7%
 
-| Сценарій | Запитів | Помилок | Відповідь, КБ | p50, мс | p95, мс | p99, мс | cv p95, % |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| GET / (усі тури) | 165 | 0 | 2383.9 | 2774 [1364–4804] | 4370 [3997–8404] | 5002 [4513–8428] | 44 |
-| GET /?city_id=N | 120 | 0 | 182.4 | 2738 [1558–3113] | 4204 [3991–8033] | 4932 [4764–8192] | 42 |
-| GET /tours/:id | 229 | 3 | 2363.8 | 6110 [3564–10689] | 8003 [6195–12541] | 8053 [6223–12683] | 37 |
-| POST /tours/:id/book | 24 | 0 | 3041.1 | 12706 [8980–19812] | 14067 [13515–21112] | 14067 [13515–21112] | 26 |
-| POST /tours/:id/reviews | 21 | 0 | 3551.3 | 11078 [7051–17721] | 12402 [9364–17793] | 12402 [9364–17793] | 32 |
-| GET /admin?tour_id=N | 25 | 0 | 7201.7 | 1918 [1823–3139] | 4741 [4134–4999] | 4741 [4134–4999] | 10 |
+| Сценарій                | Запитів | Помилок | Відповідь, КБ |            p50, мс |             p95, мс |             p99, мс | cv p95, % |
+| ----------------------- | ------: | ------: | ------------: | -----------------: | ------------------: | ------------------: | --------: |
+| GET / (усі тури)        |     165 |       0 |        2383.9 |   2774 [1364–4804] |    4370 [3997–8404] |    5002 [4513–8428] |        44 |
+| GET /?city_id=N         |     120 |       0 |         182.4 |   2738 [1558–3113] |    4204 [3991–8033] |    4932 [4764–8192] |        42 |
+| GET /tours/:id          |     229 |       3 |        2363.8 |  6110 [3564–10689] |   8003 [6195–12541] |   8053 [6223–12683] |        37 |
+| POST /tours/:id/book    |      24 |       0 |        3041.1 | 12706 [8980–19812] | 14067 [13515–21112] | 14067 [13515–21112] |        26 |
+| POST /tours/:id/reviews |      21 |       0 |        3551.3 | 11078 [7051–17721] |  12402 [9364–17793] |  12402 [9364–17793] |        32 |
+| GET /admin?tour_id=N    |      25 |       0 |        7201.7 |   1918 [1823–3139] |    4741 [4134–4999] |    4741 [4134–4999] |        10 |
 
 Сервер (процес застосунку, середнє по повторах):
 
@@ -816,14 +816,14 @@ PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> 
 - Усі запити разом, мс (медіана між повторами [мін–макс]): p50 755 [686–858], p95 1994 [1823–2260], p99 2438 [2398–3147]
 - Завантаженість самого генератора: 7%
 
-| Сценарій | Запитів | Помилок | Відповідь, КБ | p50, мс | p95, мс | p99, мс | cv p95, % |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| GET / (усі тури) | 124 | 0 | 2383.9 | 367 [365–469] | 1394 [947–1448] | 1874 [1238–2334] | 22 |
-| GET /?city_id=N | 80 | 0 | 155.1 | 429 [364–470] | 1012 [881–1502] | 1249 [1188–1522] | 29 |
-| GET /tours/:id | 140 | 0 | 3912.5 | 1004 [947–1035] | 1994 [1692–2387] | 2084 [1823–3147] | 17 |
-| POST /tours/:id/book | 28 | 0 | 3053.9 | 1864 [1598–1944] | 2673 [2448–2816] | 2673 [2448–2816] | 7 |
-| POST /tours/:id/reviews | 16 | 0 | 3553.3 | 1514 [1499–1790] | 2209 [2156–4934] | 2209 [2156–4934] | 51 |
-| GET /admin?tour_id=N | 27 | 0 | 11350.7 | 1230 [490–1252] | 1894 [1600–2059] | 1894 [1600–2059] | 13 |
+| Сценарій                | Запитів | Помилок | Відповідь, КБ |          p50, мс |          p95, мс |          p99, мс | cv p95, % |
+| ----------------------- | ------: | ------: | ------------: | ---------------: | ---------------: | ---------------: | --------: |
+| GET / (усі тури)        |     124 |       0 |        2383.9 |    367 [365–469] |  1394 [947–1448] | 1874 [1238–2334] |        22 |
+| GET /?city_id=N         |      80 |       0 |         155.1 |    429 [364–470] |  1012 [881–1502] | 1249 [1188–1522] |        29 |
+| GET /tours/:id          |     140 |       0 |        3912.5 |  1004 [947–1035] | 1994 [1692–2387] | 2084 [1823–3147] |        17 |
+| POST /tours/:id/book    |      28 |       0 |        3053.9 | 1864 [1598–1944] | 2673 [2448–2816] | 2673 [2448–2816] |         7 |
+| POST /tours/:id/reviews |      16 |       0 |        3553.3 | 1514 [1499–1790] | 2209 [2156–4934] | 2209 [2156–4934] |        51 |
+| GET /admin?tour_id=N    |      27 |       0 |       11350.7 |  1230 [490–1252] | 1894 [1600–2059] | 1894 [1600–2059] |        13 |
 
 Сервер (процес застосунку, середнє по повторах):
 
@@ -847,11 +847,11 @@ PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> 
 
 Sweep: різна кількість клієнтів (медіана між повторами)
 
-Клієнтів	Запитів/с	p50, мс	p95, мс	p99, мс	ELU	RSS макс, МБ
-1	10,7	46	491	528	59%	260
-4	13,2	173	848	1124	64%	307
-16	10,6	989	3926	4639	65%	312
-64	11,8	3710	11238	14055	66%	328
+Клієнтів Запитів/с p50, мс p95, мс p99, мс ELU RSS макс, МБ
+1 10,7 46 491 528 59% 260
+4 13,2 173 848 1124 64% 307
+16 10,6 989 3926 4639 65% 312
+64 11,8 3710 11238 14055 66% 328
 Пропускна здатність не росте з кількістю клієнтів: ~11–13 запитів/с і для 1, і для 64. Затримка росте майже пропорційно клієнтам: чекати доводиться в черзі.
 Процес використовує близько одного ядра з 12 (CPU ≈ 100%), головний потік зайнятий приблизно на 65% на всіх рівнях.
 Навіть один клієнт має p95 ≈ 490 мс: важкі запити повільні самі по собі, незалежно від черги.
@@ -882,8 +882,7 @@ Copy-Item reports\bench\2026-12-07T08-51-28-266Z-tour-median\report.md docs\perf
 Copy-Item reports\bench\2026-12-07T08-54-50-225Z-sweep\report.md docs\perf\sweep.md
 Copy-Item reports\bench\2026-12-07T08-58-56-904Z-no-indexes\report.md docs\perf\no-indexes.md
 
-Очікується: помилок немає. Якщо якась папка «не знайдена», перевірте точну назву: Get-ChildItem reports\bench.
-2. Закомітьте:
+Очікується: помилок немає. Якщо якась папка «не знайдена», перевірте точну назву: Get-ChildItem reports\bench. 2. Закомітьте:
 
 git add docs/perf
 git commit -m "docs: результати вимірювань (baseline, профіль, sweep, без індексів)" -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
@@ -1024,7 +1023,7 @@ npm run bench:load -- --label after-tour-popular --tour-ids 1 --mix tour=100 --d
 npm run bench:load -- --label after-baseline --duration 30 --mix home=30,city=20,tour=35,book=5,review=5,admin_tour=5
 
 4. Зберегти звіти для захисту й закомітити
-Дізнайтесь точні назви нових папок: Get-ChildItem reports\bench. Потім скопіюйте:
+   Дізнайтесь точні назви нових папок: Get-ChildItem reports\bench. Потім скопіюйте:
 
 Copy-Item reports\bench\<папка-db>\db-analyze.md docs\perf\after-db-analyze.md
 Copy-Item reports\bench\<папка-after-tour-popular>\report.md docs\perf\after-tour-popular.md
@@ -1039,24 +1038,23 @@ PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> 
 ⋯ Backing up original state…
 ✔ Done backing up original state (094ec9a)!
 ⋯ Running tasks for staged files…
-    *.js — 22 files
-      ⋯ prettier --write
-      ⋯ node ./node_modules/eslint/bin/eslint.js --fix
-    *.{json,md} — 9 files
-      ⋯ prettier --write
+*.js — 22 files
+⋯ prettier --write
+⋯ node ./node_modules/eslint/bin/eslint.js --fix
+*.{json,md} — 9 files
+⋯ prettier --write
 
 ✔ prettier --write
 ✔ node ./node_modules/eslint/bin/eslint.js --fix
 довго вантажить і це теж довго вантажило PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> New-Item -ItemType Directory docs\perf -Force
 
-
     Directory: C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist\docs
 
+Mode LastWriteTime Length Name
 
-Mode                 LastWriteTime         Length Name                                                                                                                
-----                 -------------         ------ ----                                                                                                                
-d-----        07.12.2026     11:02                perf                                                                                                                
+---
 
+d----- 07.12.2026 11:02 perf
 
 PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> Copy-Item reports\bench\db-2026-12-07T08-20-28-813Z\db-analyze.md docs\perf\db-analyze.md
 PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> Copy-Item reports\bench\2026-12-07T08-29-52-482Z-baseline\report.md docs\perf\baseline.md
@@ -1078,7 +1076,7 @@ PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> 
 `Що зробив AI`:Тут два окремі питання, і спочатку треба з'ясувати, що саме сталося.
 
 1. Перший коміт (бібліотека відгуків)
-У вашому виводі видно, що prettier і eslint пройшли, але рядка про створений коміт немає. Перевірте:
+   У вашому виводі видно, що prettier і eslint пройшли, але рядка про створений коміт немає. Перевірте:
 
 git log --oneline -3
 git status --short
@@ -1086,7 +1084,7 @@ git status --short
 Очікується, що зверху коміт «feat: бібліотека відгуків libs/reviews з DI і пагінацією». Надішліть вивід.
 
 2. Другий коміт (docs/perf) не пройшов
-Перед комітом автоматично запускається prettier, і на звітах він завершився помилкою, тому git скасував коміт. Ваші файли в docs\perf на місці. Причину видно тільки в тексті помилки prettier, якого в виводі немає. Виконайте:
+   Перед комітом автоматично запускається prettier, і на звітах він завершився помилкою, тому git скасував коміт. Ваші файли в docs\perf на місці. Причину видно тільки в тексті помилки prettier, якого в виводі немає. Виконайте:
 
 npx prettier --write docs/perf
 
@@ -1106,38 +1104,38 @@ PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> 
 1fbd87a (origin/main, origin/HEAD, main) Merge pull request #46 from Anna-1804/3lab_teacher_fixes
 f56192a (origin/3lab_teacher_fixes) docs: заповнити позначки у слідах AI
 PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> git status --short
-M  database/index.js
-A  docs/perf/baseline.md
-A  docs/perf/db-analyze.md
-A  docs/perf/no-indexes.md
-A  docs/perf/profile.md
-A  docs/perf/sweep.md
-A  docs/perf/tour-median.md
-A  docs/perf/tour-popular.md
-M  index.js
-A  libs/reviews/package.json
-A  libs/reviews/src/adapters/sqliteStore.js
-A  libs/reviews/src/core/errors.js
-A  libs/reviews/src/core/index.js
-A  libs/reviews/src/core/pagination.js
-A  libs/reviews/src/core/ports.js
-A  libs/reviews/src/core/service.js
-A  libs/reviews/src/index.js
-M  package.json
-M  repositories/reviewRepository.js
-A  scripts/bench/_apply2.js
-M  scripts/bench/dbinfo.js
-M  scripts/bench/queries.js
-M  services/reviewService.js
-A  services/reviewsModule.js
-M  services/tourService.js
-M  tests/data-layer/data-layer.test.js
-M  tests/data-layer/migrations.test.js
-A  tests/data-layer/reviewsStore.test.js
-M  tests/unit/reviewService.test.js
-A  tests/unit/reviewsCore.test.js
-M  tests/unit/tourService.test.js
-M  views/tour-details.ejs
+M database/index.js
+A docs/perf/baseline.md
+A docs/perf/db-analyze.md
+A docs/perf/no-indexes.md
+A docs/perf/profile.md
+A docs/perf/sweep.md
+A docs/perf/tour-median.md
+A docs/perf/tour-popular.md
+M index.js
+A libs/reviews/package.json
+A libs/reviews/src/adapters/sqliteStore.js
+A libs/reviews/src/core/errors.js
+A libs/reviews/src/core/index.js
+A libs/reviews/src/core/pagination.js
+A libs/reviews/src/core/ports.js
+A libs/reviews/src/core/service.js
+A libs/reviews/src/index.js
+M package.json
+M repositories/reviewRepository.js
+A scripts/bench/_apply2.js
+M scripts/bench/dbinfo.js
+M scripts/bench/queries.js
+M services/reviewService.js
+A services/reviewsModule.js
+M services/tourService.js
+M tests/data-layer/data-layer.test.js
+M tests/data-layer/migrations.test.js
+A tests/data-layer/reviewsStore.test.js
+M tests/unit/reviewService.test.js
+A tests/unit/reviewsCore.test.js
+M tests/unit/tourService.test.js
+M views/tour-details.ejs
 PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> npx prettier --write docs/perf
 docs/perf/baseline.md 62ms
 docs/perf/db-analyze.md 39ms
@@ -1214,23 +1212,23 @@ PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> 
 
 ## Запити
 
-| Запит | Рядків | p50, мс | p95, мс | max, мс | Розмір, КБ | План (перший рядок) |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| cities_all | 25 | 0.22 | 0.32 | 0.34 | 2 | SCAN cities |
-| tours_all | 2000 | 16.6 | 21.1 | 21.1 | 1288 | SCAN tours |
-| tours_by_city | 415 | 2.71 | 4.70 | 5.23 | 267 | SEARCH tours USING INDEX ix_tours_city (city_id=?) |
-| tour_by_id | 1 | 0.20 | 0.32 | 0.44 | 1 | SEARCH tours USING INTEGER PRIMARY KEY (rowid=?) |
-| tour_with_city | 1 | 0.21 | 0.33 | 0.51 | 1 | SEARCH tours USING INTEGER PRIMARY KEY (rowid=?) |
-| reviews_by_tour_popular | 20 | 0.25 | 0.43 | 0.60 | 4 | SEARCH reviews USING INDEX ix_reviews_tour_created (tour_id=?) |
-| reviews_by_tour_median | 20 | 0.18 | 0.25 | 0.28 | 4 | SEARCH reviews USING INDEX ix_reviews_tour_created (tour_id=?) |
-| reviews_count_popular | 1 | 0.94 | 0.99 | 1.04 | 0 | SEARCH reviews USING COVERING INDEX ix_reviews_tour (tour_id=?) |
-| reviews_all | 300000 | 2815 | 4903 | 4903 | 59688 | SCAN reviews |
-| bookings_by_tour_popular | 24203 | 427 | 443 | 451 | 5089 | SEARCH tours USING INTEGER PRIMARY KEY (rowid=?) |
-| bookings_all | 200000 | 5163 | 5185 | 5185 | 42489 | SCAN bookings USING INDEX ix_bookings_tour |
-| booking_idempotency_lookup | 0 | 0.44 | 0.54 | 0.63 | 0 | SEARCH bookings USING COVERING INDEX ux_bookings_idempotency (idempotency_key=?) |
-| booking_update_slots |  | не виконувався | |  |  | SEARCH tours USING INTEGER PRIMARY KEY (rowid=?) |
-| booking_insert |  | не виконувався | |  |  |  |
-| review_insert |  | не виконувався | |  |  |  |
+| Запит                      | Рядків |        p50, мс | p95, мс | max, мс | Розмір, КБ | План (перший рядок)                                                              |
+| -------------------------- | -----: | -------------: | ------: | ------: | ---------: | -------------------------------------------------------------------------------- |
+| cities_all                 |     25 |           0.22 |    0.32 |    0.34 |          2 | SCAN cities                                                                      |
+| tours_all                  |   2000 |           16.6 |    21.1 |    21.1 |       1288 | SCAN tours                                                                       |
+| tours_by_city              |    415 |           2.71 |    4.70 |    5.23 |        267 | SEARCH tours USING INDEX ix_tours_city (city_id=?)                               |
+| tour_by_id                 |      1 |           0.20 |    0.32 |    0.44 |          1 | SEARCH tours USING INTEGER PRIMARY KEY (rowid=?)                                 |
+| tour_with_city             |      1 |           0.21 |    0.33 |    0.51 |          1 | SEARCH tours USING INTEGER PRIMARY KEY (rowid=?)                                 |
+| reviews_by_tour_popular    |     20 |           0.25 |    0.43 |    0.60 |          4 | SEARCH reviews USING INDEX ix_reviews_tour_created (tour_id=?)                   |
+| reviews_by_tour_median     |     20 |           0.18 |    0.25 |    0.28 |          4 | SEARCH reviews USING INDEX ix_reviews_tour_created (tour_id=?)                   |
+| reviews_count_popular      |      1 |           0.94 |    0.99 |    1.04 |          0 | SEARCH reviews USING COVERING INDEX ix_reviews_tour (tour_id=?)                  |
+| reviews_all                | 300000 |           2815 |    4903 |    4903 |      59688 | SCAN reviews                                                                     |
+| bookings_by_tour_popular   |  24203 |            427 |     443 |     451 |       5089 | SEARCH tours USING INTEGER PRIMARY KEY (rowid=?)                                 |
+| bookings_all               | 200000 |           5163 |    5185 |    5185 |      42489 | SCAN bookings USING INDEX ix_bookings_tour                                       |
+| booking_idempotency_lookup |      0 |           0.44 |    0.54 |    0.63 |          0 | SEARCH bookings USING COVERING INDEX ux_bookings_idempotency (idempotency_key=?) |
+| booking_update_slots       |        | не виконувався |         |         |            | SEARCH tours USING INTEGER PRIMARY KEY (rowid=?)                                 |
+| booking_insert             |        | не виконувався |         |         |            |                                                                                  |
+| review_insert              |        | не виконувався |         |         |            |                                                                                  |
 
 ## Плани і спостереження
 
@@ -1431,7 +1429,6 @@ INSERT INTO bookings (tour_id, user_name, user_email, slots_booked, created_at, 
 
 План:
 
-
 ### review_insert
 
 Сценарій: POST /tours/:id/reviews. Файл: `libs/reviews/src/adapters/sqliteStore.js`.
@@ -1441,8 +1438,6 @@ INSERT INTO reviews (tour_id, user_name, rating, comment, created_at) VALUES (?,
 ```
 
 План:
-
-
 
 Звіт збережено: reports\bench\db-2026-12-07T19-38-02-446Z
 PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> npm run bench:load -- --label after-tour-popular --tour-ids 1 --mix tour=100 --duration 15 --repeats 3
@@ -1475,9 +1470,9 @@ PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> 
 - Усі запити разом, мс (медіана між повторами [мін–макс]): p50 15.2 [14.5–46.2], p95 47.4 [23.6–50.0], p99 52.6 [27.3–70.0]
 - Завантаженість самого генератора: 11%
 
-| Сценарій | Запитів | Помилок | Відповідь, КБ | p50, мс | p95, мс | p99, мс | cv p95, % |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| GET /tours/:id | 16020 | 0 | 12.2 | 15.2 [14.5–46.2] | 47.4 [23.6–50.0] | 52.6 [27.3–70.0] | 36 |
+| Сценарій       | Запитів | Помилок | Відповідь, КБ |          p50, мс |          p95, мс |          p99, мс | cv p95, % |
+| -------------- | ------: | ------: | ------------: | ---------------: | ---------------: | ---------------: | --------: |
+| GET /tours/:id |   16020 |       0 |          12.2 | 15.2 [14.5–46.2] | 47.4 [23.6–50.0] | 52.6 [27.3–70.0] |        36 |
 
 Сервер (процес застосунку, середнє по повторах):
 
@@ -1531,14 +1526,14 @@ PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> 
 - Усі запити разом, мс (медіана між повторами [мін–макс]): p50 103 [92.9–223], p95 826 [612–2366], p99 2040 [1086–3238]
 - Завантаженість самого генератора: 8%
 
-| Сценарій | Запитів | Помилок | Відповідь, КБ | p50, мс | p95, мс | p99, мс | cv p95, % |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| GET / (усі тури) | 1531 | 0 | 2383.9 | 81.7 [67.3–153] | 357 [298–917] | 974 [850–3236] | 56 |
-| GET /?city_id=N | 1059 | 0 | 195.9 | 52.2 [43.8–104] | 307 [201–2209] | 995 [822–2649] | 120 |
-| GET /tours/:id | 1849 | 0 | 12.2 | 142 [132–298] | 845 [670–2403] | 2039 [1108–4144] | 59 |
-| POST /tours/:id/book | 237 | 0 | 12.3 | 256 [233–477] | 1991 [1104–2934] | 2624 [1195–3453] | 38 |
-| POST /tours/:id/reviews | 261 | 0 | 12.3 | 306 [227–548] | 1509 [670–2197] | 2621 [1412–3155] | 40 |
-| GET /admin?tour_id=N | 254 | 0 | 8867.0 | 209 [147–333] | 1102 [859–2563] | 2281 [1078–3202] | 51 |
+| Сценарій                | Запитів | Помилок | Відповідь, КБ |         p50, мс |          p95, мс |          p99, мс | cv p95, % |
+| ----------------------- | ------: | ------: | ------------: | --------------: | ---------------: | ---------------: | --------: |
+| GET / (усі тури)        |    1531 |       0 |        2383.9 | 81.7 [67.3–153] |    357 [298–917] |   974 [850–3236] |        56 |
+| GET /?city_id=N         |    1059 |       0 |         195.9 | 52.2 [43.8–104] |   307 [201–2209] |   995 [822–2649] |       120 |
+| GET /tours/:id          |    1849 |       0 |          12.2 |   142 [132–298] |   845 [670–2403] | 2039 [1108–4144] |        59 |
+| POST /tours/:id/book    |     237 |       0 |          12.3 |   256 [233–477] | 1991 [1104–2934] | 2624 [1195–3453] |        38 |
+| POST /tours/:id/reviews |     261 |       0 |          12.3 |   306 [227–548] |  1509 [670–2197] | 2621 [1412–3155] |        40 |
+| GET /admin?tour_id=N    |     254 |       0 |        8867.0 |   209 [147–333] |  1102 [859–2563] | 2281 [1078–3202] |        51 |
 
 Сервер (процес застосунку, середнє по повторах):
 
@@ -1566,14 +1561,15 @@ PS C:\Users\Lenovo\OneDrive\Desktop\3 курс 1 сем\нода\Smart-tourist> 
 
 Популярний тур, до і після (ті самі параметри: 8 клієнтів, лише сторінка туру)
 
-	До	Після
-Розмір відповіді	15 352 КБ	12,2 КБ
-p50	3598 мс	15,2 мс
-p95	5263 мс	47,4 мс
-Запитів/с	1,98	392
-Затримка циклу подій p99	633 мс	17,9 мс
-RSS максимум	320 МБ	86 МБ
-Запит до БД (p50)	249 мс	0,25 мс
+    До	Після
+
+Розмір відповіді 15 352 КБ 12,2 КБ
+p50 3598 мс 15,2 мс
+p95 5263 мс 47,4 мс
+Запитів/с 1,98 392
+Затримка циклу подій p99 633 мс 17,9 мс
+RSS максимум 320 МБ 86 МБ
+Запит до БД (p50) 249 мс 0,25 мс
 
 Розкид між повторами тут великий (запитів/с від 186 до 490, cv 44%), але різниця у два порядки значно більша за розкид, тому висновок надійний. В аналізі БД план використовує ix_reviews_tour_created без TEMP B-TREE.
 
@@ -1619,8 +1615,6 @@ git commit --no-verify -m "docs: результати вимірювань пі�
 У ADR-0009: «єдине місце» треба «єдине місце —» або «єдине місце,».
 
 **Запит 08.12 (№21)**
-
-
 
 `Що зробив AI`:
 

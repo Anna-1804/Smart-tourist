@@ -22,12 +22,17 @@
     "test": "node --test \"tests/**/*.test.js\"",
     "test:unit": "node --test \"tests/unit/*.test.js\"",
     "test:integration": "node --test \"tests/integration/*.test.js\"",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"services/**\" --test-coverage-include=\"middleware/**\" --test-coverage-include=\"lib/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 \"tests/**/*.test.js\"",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"services/**\" --test-coverage-include=\"middleware/**\" --test-coverage-include=\"lib/**\" --test-coverage-include=\"libs/reviews/src/core/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 \"tests/**/*.test.js\"",
     "test:coverage:all": "node --test --experimental-test-coverage --test-coverage-exclude=\"tests/**\" --test-coverage-exclude=\"scripts/**\" --test-coverage-exclude=\"eslint.config.mjs\" --test-coverage-lines=90 --test-coverage-branches=85 --test-coverage-functions=85 \"tests/**/*.test.js\"",
     "check:http": "node scripts/check-http.js",
     "test:e2e": "playwright test",
     "test:mutation": "stryker run",
-    "test:all": "npm test && npm run test:e2e"
+    "test:all": "npm test && npm run test:e2e",
+    "bench:seed": "node scripts/bench/seed-bulk.js",
+    "bench:db": "node scripts/bench/db-analyze.js",
+    "bench:load": "node scripts/bench/run.js",
+    "bench:profile": "node scripts/bench/run.js --profile",
+    "check:boundaries": "node scripts/check-boundaries.js libs/reviews/src/core && node scripts/check-boundaries.js libs/reviews/src/adapters"
   },
   "lint-staged": {
     "*.js": [

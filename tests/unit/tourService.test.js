@@ -4,7 +4,7 @@ const { test, describe, beforeEach, afterEach, mock } = require('node:test');
 const assert = require('node:assert/strict');
 
 const tourRepo = require('../../repositories/tourRepository');
-const reviewRepo = require('../../repositories/reviewRepository');
+const reviewsModule = require('../../services/reviewsModule');
 const tourService = require('../../services/tourService');
 
 const DEFAULT_IMAGE =
@@ -57,16 +57,27 @@ describe('tourService: читання', () => {
     assert.deepEqual(list.mock.calls[0].arguments, [2]);
   });
 
-  test('getTourDetails додає відгуки до туру', async () => {
+  test('getTourDetails додає одну сторінку відгуків і дані пагінації', async () => {
     mock.method(tourRepo, 'findTourWithCity', async (id) => ({ id }));
-    mock.method(reviewRepo, 'listByTour', async () => [{ rating: 5 }]);
-    const tour = await tourService.getTourDetails('3');
-    assert.deepEqual(tour, { id: 3, reviews: [{ rating: 5 }] });
+    const list = mock.method(reviewsModule, 'listByTour', async () => ({
+      items: [{ rating: 5 }],
+      total: 41,
+      page: 2,
+      pageSize: 20,
+      totalPages: 3,
+    }));
+    const tour = await tourService.getTourDetails('3', { reviewsPage: '2' });
+    assert.deepEqual(tour, {
+      id: 3,
+      reviews: [{ rating: 5 }],
+      reviewsPage: { total: 41, page: 2, pageSize: 20, totalPages: 3 },
+    });
+    assert.deepEqual(list.mock.calls[0].arguments, [3, { page: '2' }]);
   });
 
   test('getTourDetails: немає туру → 404, відгуки не читаються', async () => {
     mock.method(tourRepo, 'findTourWithCity', async () => undefined);
-    const reviews = mock.method(reviewRepo, 'listByTour', async () => []);
+    const reviews = mock.method(reviewsModule, 'listByTour', async () => ({}));
     await rejectsWith(tourService.getTourDetails('999'), 404, /не знайдено/);
     assert.equal(reviews.mock.callCount(), 0);
   });

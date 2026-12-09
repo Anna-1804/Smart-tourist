@@ -1,0 +1,8 @@
+{
+  "name": "@smart-tourist/reviews",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Відгуки про екскурсії: читання з пагінацією й додавання. Залежності (БД, годинник, логер) передаються ззовні (DI).",
+  "main": "src/index.js",
+  "license": "ISC"
+}

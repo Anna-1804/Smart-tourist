@@ -36,9 +36,9 @@ const isFormError = (err) =>
 const renderTour = async (
   res,
   tourId,
-  { message = null, isError = false, status = 200 } = {}
+  { message = null, isError = false, status = 200, reviewsPage } = {}
 ) => {
-  const tour = await tourService.getTourDetails(tourId);
+  const tour = await tourService.getTourDetails(tourId, { reviewsPage });
   // idempotencyKey потрапляє в приховане поле форми бронювання
   res.status(status).render('tour-details', {
     tour,
@@ -72,7 +72,9 @@ app.get('/', async (req, res) => {
 
 // Сценарій 1.2: Перегляд детального опису екскурсії
 app.get('/tours/:id', async (req, res) => {
-  await renderTour(res, req.params.id);
+  await renderTour(res, req.params.id, {
+    reviewsPage: req.query.reviews_page,
+  });
 });
 
 // Сценарій 1.3: Бронювання місць на екскурсію
@@ -166,11 +168,7 @@ app.get('/health', async (req, res) => {
 
 // SHA задеплоєного коміта (його передає збірка образу через GIT_SHA)
 app.get('/version', (req, res) => {
-  const sha =
-    [process.env.GIT_SHA, process.env.RENDER_GIT_COMMIT].find(
-      (v) => v && v !== 'unknown'
-    ) || 'unknown';
-  res.json({ sha });
+  res.json({ sha: process.env.GIT_SHA || 'unknown' });
 });
 
 // Неіснуючі сторінки → у єдиний обробник помилок

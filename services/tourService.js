@@ -1,6 +1,6 @@
 // Сервісний шар: валідація й бізнес-правила. SQL тут немає.
 const tourRepo = require('../repositories/tourRepository');
-const reviewRepo = require('../repositories/reviewRepository');
+const reviewsModule = require('./reviewsModule');
 const { ValidationError, NotFoundError } = require('../lib/errors');
 
 const DEFAULT_IMAGE =
@@ -28,10 +28,15 @@ exports.listCities = () => tourRepo.listCities();
 exports.listTours = (cityId) =>
   tourRepo.listTours(cityId ? Number(cityId) : null);
 
-exports.getTourDetails = async (id) => {
+// reviewsPage: номер сторінки відгуків (?reviews_page=N); відгуки віддаються порціями
+exports.getTourDetails = async (id, { reviewsPage } = {}) => {
   const tour = await tourRepo.findTourWithCity(Number(id));
   if (!tour) throw new NotFoundError('Екскурсію або місто не знайдено.');
-  tour.reviews = await reviewRepo.listByTour(tour.id);
+  const { items, ...pagination } = await reviewsModule.listByTour(tour.id, {
+    page: reviewsPage,
+  });
+  tour.reviews = items;
+  tour.reviewsPage = pagination;
   return tour;
 };
 

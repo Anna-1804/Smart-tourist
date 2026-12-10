@@ -102,12 +102,36 @@ jobs:
         if: always()
         run: docker logs app
 
+  boundaries:
+    name: boundaries (ядро не знає реалізацій)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Ядро бібліотеки не імпортує sqlite3, fs, process.env
+        run: node scripts/check-boundaries.js libs/reviews/src/core
+
+  types:
+    name: types (tsc --noEmit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Типізований контракт бібліотеки відгуків
+        run: npm run check:types
+
   # Єдина перевірка, яку вимагає branch protection. Пропущені (skipped) job
   # GitHub вважає успішними, тому падіння будь-якої залежності ловимо явно.
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [style, lint, build, test, commits, docker]
+    needs: [style, lint, build, test, commits, docker, boundaries, types]
     runs-on: ubuntu-latest
     steps:
       - name: Усі перевірки зелені

@@ -4,5 +4,6 @@
   "private": true,
   "description": "Відгуки про екскурсії: читання з пагінацією й додавання. Залежності (БД, годинник, логер) передаються ззовні (DI).",
   "main": "src/index.js",
+  "types": "src/index.d.ts",
   "license": "ISC"
 }

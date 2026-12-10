@@ -572,4 +572,19 @@ describe('CI/CD: /health і /version', () => {
       if (previous !== undefined) process.env.GIT_SHA = previous;
     }
   });
+
+  test('/version: якщо збірка не передала GIT_SHA, береться RENDER_GIT_COMMIT', async () => {
+    const previousSha = process.env.GIT_SHA;
+    const previousRender = process.env.RENDER_GIT_COMMIT;
+    process.env.GIT_SHA = 'unknown';
+    process.env.RENDER_GIT_COMMIT = 'abc123def456';
+    try {
+      assert.deepEqual((await json('/version')).data, { sha: 'abc123def456' });
+    } finally {
+      if (previousSha === undefined) delete process.env.GIT_SHA;
+      else process.env.GIT_SHA = previousSha;
+      if (previousRender === undefined) delete process.env.RENDER_GIT_COMMIT;
+      else process.env.RENDER_GIT_COMMIT = previousRender;
+    }
+  });
 });

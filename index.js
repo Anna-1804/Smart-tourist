@@ -166,9 +166,16 @@ app.get('/health', async (req, res) => {
   });
 });
 
-// SHA задеплоєного коміта (його передає збірка образу через GIT_SHA)
+// SHA задеплоєного коміта: його передає збірка образу через GIT_SHA.
+// Якщо збірка його не передала (так на Render), беремо RENDER_GIT_COMMIT,
+// який Render виставляє сам.
 app.get('/version', (req, res) => {
-  res.json({ sha: process.env.GIT_SHA || 'unknown' });
+  const buildSha = process.env.GIT_SHA;
+  const sha =
+    buildSha && buildSha !== 'unknown'
+      ? buildSha
+      : process.env.RENDER_GIT_COMMIT || 'unknown';
+  res.json({ sha });
 });
 
 // Неіснуючі сторінки → у єдиний обробник помилок

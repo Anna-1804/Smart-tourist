@@ -1,3 +1,4 @@
+const sqlite3 = require('sqlite3');
 const { ReviewsError, ERROR_CODES } = require('./errors');
 const { assertPorts } = require('./ports');
 const {

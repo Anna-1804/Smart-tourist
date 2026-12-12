@@ -62,4 +62,5 @@
 - `npm run check:types` завершується без помилок (локально й у job `types` у CI).
 - Перевірка, що контракт справді щось ловить: якщо прибрати очікувану помилку в `contract.ts` (замінити `service.deleteReview(1)` на коректний виклик `service.listByTour(1)`), `tsc` падає з помилкою `TS2578: Unused '@ts-expect-error' directive`.
 - Імена експортів `index.d.ts` збігаються з тим, що віддає `require('./libs/reviews')` (`DEFAULTS`, `ERROR_CODES`, `ReviewsError`, `createReviewsService`, `createSqliteReviewStore`).
+- Перевірка межі: PR #51 «Аудит: порушення межі ядра» (не змерджено) з навмисним `require('sqlite3')` у ядрі. У ньому червоні `boundaries` («ядро імпортує сторонній пакет "sqlite3"»), `test` (unit-тест межі ядра), `lint` і `ci-ok`, кнопка Merge заблокована.
 - Пов'язані рішення: ADR-0008 (межа модуля), ADR-0009 (DI).
